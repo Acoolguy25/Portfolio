@@ -8,4 +8,14 @@ window.addEventListener('load', function() {
             })
         })
     }
+    const customButtons = document.getElementsByClassName("pagelink")
+    console.log(customButtons)
+    for (let button of customButtons){
+        button.textContent = "loading..."
+        fetch(`/lang/en-us/${button.getAttribute("lang")}.txt`).then((responseVal) => {
+            responseVal.text().then((newText) => {
+                button.innerHTML = newText.replaceAll("\n", "<br></br>")
+            })
+        })
+    }
 })
